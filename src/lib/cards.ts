@@ -91,6 +91,9 @@ export function buildGraph(cards: Card[]): Graph {
 export function preview(body: string, max = 140): string {
   const text = body
     .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/^\s*\|?[\s:|-]*-[\s:|-]*\|?\s*$/gm, ' ')
+    .replace(/^\s*\|(.*)\|\s*$/gm, (_, row: string) => row.split('|').map(c => c.trim()).join(' · '))
+    .replace(/^\s*(?:[-*+]|\d+\.)\s+\[[ xX]\]\s+/gm, '')
     .replace(/\[\[([^\]|\n]+)\|([^\]\n]+)\]\]/g, '$2')
     .replace(/\[\[([^\]\n]+)\]\]/g, '$1')
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
